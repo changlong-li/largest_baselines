@@ -1,0 +1,14 @@
+name: largest      # 环境名称
+channels:                     # 下载源优先级
+  - defaults
+  - conda-forge
+dependencies:                 # 依赖列表
+  - python=3.10
+  - pip:                      # 也可以包含 pip 安装的包
+    - torch
+    - timm
+    - scikit_learn
+    - tqdm
+    - pandas
+    - numpy
+    - torchdiffeq

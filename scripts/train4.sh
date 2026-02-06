@@ -1,0 +1,1 @@
+bash experiments/d2stgnn/run.sh

@@ -1,0 +1,1 @@
+bash experiments/dstagnn/run.sh
