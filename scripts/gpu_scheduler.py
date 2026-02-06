@@ -21,7 +21,7 @@ print(f"✅ 检测到可用 GPU 列表: {AVAILABLE_GPUS}")
 # ====================================================
 
 # 2. 定义要运行的脚本列表 (保持不变)
-SCRIPTS = [f"scripts/train{i}.sh" for i in range(5, 7)] 
+SCRIPTS = [f"scripts/train{i}.sh" for i in range(1, 7)] 
 
 # ... (以下代码完全不用动，直接复制之前的即可) ...
 # 初始化队列
