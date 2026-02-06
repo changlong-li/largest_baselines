@@ -12,3 +12,4 @@ dependencies:                 # 依赖列表
     - pandas
     - numpy
     - torchdiffeq
+    - gdown

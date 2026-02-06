@@ -46,7 +46,12 @@ if [ "$MISSING" = true ]; then
         echo "📦 发现本地已存在 $ZIP_NAME，跳过下载..."
     else
         echo "🌐 正在从 Google Drive 下载数据包..."
-        wget --load-cookies /tmp/cookies.txt "https://docs.google.com/uc?export=download&confirm=$(wget --quiet --save-cookies /tmp/cookies.txt --keep-session-cookies --no-check-certificate 'https://docs.google.com/uc?export=download&id='$FILE_ID -O- | sed -rn 's/.*confirm=([0-9A-Za-z_]+).*/\1\n/p')&id=$FILE_ID" -O "$ZIP_PATH" && rm -rf /tmp/cookies.txt
+        gdown "https://drive.google.com/uc?id=$FILE_ID" -O "$ZIP_PATH"
+        
+        if [ $? -ne 0 ]; then
+            echo "❌ 错误: gdown 下载失败"
+            exit 1
+        fi
     fi
 
     # 执行解压逻辑
